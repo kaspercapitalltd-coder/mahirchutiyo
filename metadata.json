@@ -1,0 +1,8 @@
+{
+  "name": "The Capital Guru",
+  "description": "Premium NSE & BSE Futures & Options signals platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

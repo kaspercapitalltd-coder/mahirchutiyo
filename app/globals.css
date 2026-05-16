@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-gold: #D4AF37;
+  --color-brand-gold-light: #F0C040;
+  --color-brand-dark: #0A0A0A;
+  --color-brand-surface: #111111;
+  --color-brand-muted: #1A1A1A;
+  --color-brand-border: #2A2A2A;
+  
+  --font-display: var(--font-syne), sans-serif;
+  --font-body: var(--font-inter-tight), sans-serif;
+
+  --animate-glow-pulse: glowPulse 2s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+  --animate-marquee: marquee 20s linear infinite;
+  --animate-marquee-reverse: marquee 20s linear infinite reverse;
+  --animate-fade-up: fadeUp 0.6s ease-out forwards;
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-gold-light via-brand-gold to-[#B8960C];
+  }
+  .glass-card {
+    @apply bg-brand-surface/80 backdrop-blur-md border border-brand-border;
+  }
+}
+
+body {
+  @apply bg-brand-dark text-white font-body antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-brand-dark;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-muted rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-brand-border;
+}
+
+/* Selection */
+::selection {
+  @apply bg-brand-gold/30 text-white;
+}
